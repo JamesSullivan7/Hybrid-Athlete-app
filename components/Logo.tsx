@@ -78,18 +78,41 @@ export function LogoCompact({
   size = "md",
   className,
 }: {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg" | "hero";
   className?: string;
 }) {
-  const markSize = size === "sm" ? 22 : 30;
+  const sizing =
+    size === "sm"
+      ? { mark: 22, text: "text-[12px]", gap: "gap-2" }
+      : size === "md"
+        ? { mark: 32, text: "text-[14px]", gap: "gap-2" }
+        : size === "lg"
+          ? { mark: 48, text: "text-xl", gap: "gap-2.5" }
+          : { mark: 64, text: "text-3xl", gap: "gap-3" };
   return (
-    <div className={cx("inline-flex items-center gap-2 leading-none", className)}>
-      <TTMark size={markSize} />
-      <div className="flex flex-col leading-[0.95]">
-        <span className="display text-[12px] font-bold tracking-tight text-ink">
+    <div
+      className={cx(
+        "inline-flex items-center leading-none",
+        sizing.gap,
+        className,
+      )}
+    >
+      <TTMark size={sizing.mark} priority />
+      <div className="flex flex-col leading-[0.92]">
+        <span
+          className={cx(
+            "display font-bold tracking-tight text-ink",
+            sizing.text,
+          )}
+        >
           TULSA
         </span>
-        <span className="display text-[12px] font-bold tracking-tight text-ink-muted">
+        <span
+          className={cx(
+            "display font-bold tracking-tight text-ink-muted",
+            sizing.text,
+          )}
+        >
           TRAINING
         </span>
       </div>

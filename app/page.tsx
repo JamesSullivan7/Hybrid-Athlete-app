@@ -104,9 +104,9 @@ export default function Dashboard() {
 
   return (
     <div className="px-3 pt-5 space-y-3">
-      <header className="flex items-center justify-between mb-2">
-        <LogoCompact size="md" />
-        <div className="flex items-center gap-2">
+      <header className="flex items-start justify-between mb-3 gap-3">
+        <LogoCompact size="hero" />
+        <div className="flex items-center gap-2 pt-1 shrink-0">
           <ProgressRing
             value={completionPct}
             label={`${Math.round(completionPct * 100)}%`}
