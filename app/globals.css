@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+  overscroll-behavior-y: none;
+  background-image:
+    radial-gradient(1100px 540px at 50% -180px, rgba(217, 59, 88, 0.10), transparent 62%),
+    radial-gradient(700px 360px at 100% 100%, rgba(140, 35, 54, 0.06), transparent 60%),
+    linear-gradient(180deg, #000000 0%, #000000 100%);
+  background-attachment: fixed;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tap { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .display { font-family: var(--font-display), Impact, Anton, system-ui, sans-serif; letter-spacing: 0.02em; }
+  .ultra { letter-spacing: 0.18em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .grad-card { background: linear-gradient(180deg, #141414 0%, #0c0c0c 100%); }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-bg-line rounded-2xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 14px 30px -16px rgba(0, 0, 0, 0.85);
+  }
+  .card-elev {
+    @apply bg-bg-surface border border-bg-line rounded-2xl;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.9);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold tap transition-all;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-600 active:bg-brand-700;
+    box-shadow: 0 0 0 1px rgba(217, 59, 88, 0.22), 0 10px 30px -10px rgba(217, 59, 88, 0.6);
+  }
+  .btn-ghost {
+    @apply text-ink-muted hover:text-ink hover:bg-bg-elev;
+  }
+  .btn-outline {
+    @apply border border-bg-line text-ink hover:bg-bg-elev hover:border-bg-line/80;
+  }
+  .chip {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider;
+  }
+  .section-head {
+    @apply text-[10px] font-semibold uppercase ultra text-ink-muted;
+    font-family: var(--font-display), Impact, system-ui, sans-serif;
+  }
+  .num-input {
+    @apply w-full text-center bg-bg border border-bg-line rounded-lg py-2 text-base font-bold text-ink tabular focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/40;
+  }
+  .h-display {
+    font-family: var(--font-display), Impact, Anton, system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+  }
+}
